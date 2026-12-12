@@ -22,6 +22,13 @@ Expected Output:
 2 7 13 7
 4
 29
+
+Scoring:
+Criteria	                Points
+Algorithm and concepts	    13
+Partial output testing	    10
+Clean code	                2
+Total	                    25
 */
 
 #include <iostream>
@@ -93,7 +100,7 @@ bool isPrime(int number, int divisor = 2) {
 // Function to count prime numbers
 int countPrimes(int arr[], int size) {
     // Count all prime numbers in the array
-    
+
 }
 
 // Function to calculate the sum of prime numbers
