@@ -1,0 +1,1 @@
+int lastColumn = i > N - 1 - i ? i : N - 1 - i;
