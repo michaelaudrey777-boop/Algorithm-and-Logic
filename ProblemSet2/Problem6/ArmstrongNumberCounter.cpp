@@ -57,8 +57,9 @@ bool isArmstrong(int number);
 // Main function
 int main() {
     // Local variables
-    int N;
+    int N, count = 0, sum = 0;
     int numbers[50];
+    int armstrongNumber[50];
     // Input
     // Read N
     cin >> N;
@@ -68,13 +69,33 @@ int main() {
     }
     // Processing
     // Identify Armstrong numbers
+    for(int i = 0; i < N; i++) {
+        bool armstrong = isArmstrong(numbers[i]);
+        if(armstrong == true) {
+            armstrongNumber[count] = numbers[i];
+            count++;
+        }
+    }
     // Count Armstrong numbers
     // Calculate their sum
+    for(int i = 0; i < count; i++) {
+        sum += armstrongNumber[i];
+    }
 
     // Output
     // Print Armstrong numbers or NONE
+    if (count == 0) {
+        cout << "NONE\n";
+    } else {
+        for(int i = 0; i < count; i++) {
+            cout << armstrongNumber[i] << " ";
+        }
+    }
+    cout << "\n";
     // Print the count
+    cout << count << '\n';
     // Print the sum
+    cout << sum;
 
     return 0;
 }
@@ -84,31 +105,36 @@ int main() {
 // Recursive function to count digits
 int countDigits(int number) {
     // Base case
-    
+    if(number < 10) return 1;
     // Recursive case
+    return 1 + countDigits(number / 10);
 }
 
 // Recursive function to calculate base raised to exponent
 int powerRecursive(int base, int exponent) {
     // Base case
-
+    if(exponent == 0) return 1;
     // Recursive case
+    return base * powerRecursive(base, exponent - 1);
 }
 
 // Recursive function to calculate the sum of powered digits
 int sumPoweredDigits(int number, int digits) {
+    if(number == 0) return 0;
     // Extract the last digit
-
+    int lastDigit = number % 10;
     // Calculate its powered value
 
     // Recursive case
+    return powerRecursive(lastDigit, digits) + sumPoweredDigits(number / 10, digits);
 }
 
 // Function to determine whether a number is Armstrong
 bool isArmstrong(int number) {
     // Determine the number of digits
-
+    int digits = countDigits(number);
     // Calculate the sum of powered digits
-
+    int sum = sumPoweredDigits(number,digits);
     // Compare the result with the original number
-}
+    return sum == number;
+    }
