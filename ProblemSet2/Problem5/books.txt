@@ -1,0 +1,3 @@
+101 Mathematics 5
+102 Physics 3
+103 Chemistry 8
