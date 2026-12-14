@@ -62,27 +62,65 @@ int main() {
     }
 
     // Processing
-
-    
+    int perfectCount = countPerfect(numbers, N);
+    int perfectSum = totalPerfect(numbers, N);
 
     // Output
+   if(perfectCount == 0) {
+        cout << "NONE\n";
+    } else {
+        bool first = true;
+        for(int i = 0; i < N; i++) {
+            if(isPerfect(numbers[i])) {
+                if(!first) {
+                    cout << " ";
+                }
+                cout << numbers[i];
+                first = false;
+            }
+        }
+        cout << '\n';
+    }
+
+    cout << perfectCount << '\n';
+    cout << perfectSum << '\n';
 
     return 0;
 }
 
 // Function definitions
 int sumDivisors(int number, int divisor) {
-
+    if (divisor >= number) return 0;
+    if (number % divisor == 0) {
+        return divisor + sumDivisors(number, divisor + 1);
+    }
+    return sumDivisors(number, divisor + 1);
 }
 
 bool isPerfect(int number) {
-
+    if (number <= 1) return false;
+    if (sumDivisors(number, 1) == number) {
+        return true;
+    }
+    return false;
 }
 
 int countPerfect(int arr[], int size) {
-
+    int count = 0;
+    for (int i = 0; i < size; i++) {
+        if (isPerfect(arr[i])) {
+            count++;
+        }
+    }
+    return count;
 }
 
 int totalPerfect(int arr[], int size) {
-
+    int total = 0;
+    for (int i = 0; i < size; i++) {
+        if (isPerfect(arr[i])) {
+            total += arr[i];
+        }
+    }
+    return total;
 }
